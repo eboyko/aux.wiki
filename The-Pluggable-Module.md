@@ -2,7 +2,7 @@
 
 Your application needs to use Zeitwerk as a code loader and follow its [file structure conventions](https://github.com/fxn/zeitwerk#file-structure). It would help to find the correct classes and their files when resolving dependencies. The latest version of Rails uses it by default, so this shouldn't be a problem.
 
-## The Cipher Concern
+## The Cipher Convention
 
 The key principle of the Pluggable module is the _cipher_. Each dependency must provide its cipher to be registered.
 
@@ -83,14 +83,9 @@ irb(main):002:0> puts Aux::Pluggable.registry.resolve(:dependency)
 => #<Dependency:0x00005612bc432748>
 ```
 
-There are also two experimental arguments that provide a way to register the dependency with the cipher that does not match its class name. This feature may only work if eager class loading is enabled. Do not use it unless you know what you are doing.
-
-| Argument | Type | Default |
-| :-- | :-- | :-- |
-| scope | Symbol, String | True |
-| as | Symbol, String | Nil |
-
 ### Experimental Registration Features
+
+There are also two experimental arguments that provide a way to register the dependency with the cipher that does not match its class name. This feature may only work if eager class loading is enabled. Do not use it unless you know what you are doing.
 
 #### Registration Scope Specification
 
